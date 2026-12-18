@@ -1,0 +1,11 @@
+.gnomon-lab{margin-top:18px;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--panel)}
+.gnomon-view{background:linear-gradient(#d3e2dd,#ece6d1);padding:12px}
+.gnomon-view svg{display:block;width:100%;max-height:440px}
+.gnomon-controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:14px;padding:18px}
+.gnomon-controls label{display:grid;gap:4px;font-size:13px;color:var(--muted)}
+.gnomon-controls input[type=range]{padding:0;accent-color:var(--seal);width:100%}
+.gnomon-readout{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px;padding:14px 18px}
+.gnomon-readout div{background:#e7e8da;border-radius:8px;padding:10px}
+.gnomon-readout strong{display:block;font:600 23px "SimSun",serif;color:var(--jade)}
+.gnomon-game{padding:16px 18px;border-top:1px solid var(--line)}
+.gnomon-game input{width:100px}.gnomon-game p{margin:6px 0}

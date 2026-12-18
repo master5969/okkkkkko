@@ -1,0 +1,39 @@
+/* A lighter, varied interaction system for the seasonal atlas. */
+:root{--hover-ink:#28594e;--warm:#c29b61;--seal-red:#a74434}
+button:not(.orbit-disc):not(.momentum-card):not(.asset-tile){-webkit-tap-highlight-color:transparent}
+.top nav{gap:3px;align-items:center}
+.top nav button{position:relative;border-radius:18px;padding:9px 13px;background:transparent;transition:color .22s,background .22s}
+.top nav button::before{display:inline-block;margin-right:5px;font:14px serif;color:var(--jade);opacity:.8}
+.top nav button[data-page=home]::before{content:'◈'}
+.top nav button[data-page=atlas]::before{content:'◫'}
+.top nav button[data-page=farm]::before{content:'▥'}
+.top nav button[data-page=culture]::before{content:'▤'}
+.top nav button[data-page=observe]::before{content:'◎'}
+.top nav button[data-page=play]::before{content:'◇'}
+.top nav button::after{content:'';position:absolute;bottom:3px;left:30%;right:30%;height:2px;border-radius:4px;background:var(--seal);transform:scaleX(0);transition:transform .28s}
+.top nav button.active{background:#eadfce;color:var(--seal)}
+.top nav button.active::after,.top nav button:hover::after{transform:scaleX(1)}
+.top nav button:hover{background:#e9e5d6;color:var(--hover-ink)}
+#sound{border-radius:30px;background:#e8ede0;border-color:#b9c9b7;color:var(--jade)}
+#sound:hover{background:#d5e1d1}
+.primary,#explore{border-radius:30px;box-shadow:0 4px 12px #263e3525;transition:transform .25s,box-shadow .25s,background .25s}
+.primary:hover,#explore:hover{transform:translateY(-2px);box-shadow:0 7px 16px #263e3540}
+.primary:active,#explore:active{transform:translateY(1px) scale(.98)}
+.season-tabs button,.terms button{border-radius:18px;background:#f7f3e8;border:1px solid #d8d1bf;transition:background .25s,color .25s,border-color .25s,box-shadow .25s}
+.season-tabs button:hover,.terms button:hover{border-color:#91aa98;background:#e1e9d9;color:#244e47}
+.season-tabs button.active,.terms button.active{background:var(--jade);color:#fff8e8;border-color:var(--jade);box-shadow:0 2px 7px #32675d38}
+.outline,#exploration,#tableToggle,#exportData,#exportRecords{border-radius:24px;border:1px solid #aebfb1;background:#f7f5e9;color:var(--jade)}
+#hotspots button,.examples button{border-radius:20px;border-color:#bca473;background:#faf2db;color:#704e2b}
+#hotspots button:hover,.examples button:hover{background:#e9d5a6}
+.solar-wheel button{border-radius:20px;box-shadow:0 2px 5px #273c3020}
+.solar-wheel button:hover,.solar-wheel button.active{background:var(--seal);color:#fff8ea;border-color:var(--seal)}
+.orbit-tools button,.orbit-arrows button,.orbit-caption button{border-radius:28px}
+.asset-tile{transition:box-shadow .3s,border-color .3s}
+.asset-tile:hover{box-shadow:0 7px 18px #263e3530;border-color:#8ca18e}
+.interaction-ripple{position:absolute;pointer-events:none;border-radius:50%;background:currentColor;opacity:0;transform:translate(-50%,-50%) scale(.2);animation:interaction-ripple .55s ease-out forwards;z-index:2}
+button:has(>.interaction-ripple){overflow:hidden}
+@keyframes interaction-ripple{from{opacity:.22;transform:translate(-50%,-50%) scale(.2)}to{opacity:0;transform:translate(-50%,-50%) scale(1.5)}}
+.page:not([hidden]){animation:page-enter .42s ease-out}
+@keyframes page-enter{from{opacity:.72;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+button:focus-visible{outline:2px solid var(--seal);outline-offset:3px}
+@media(prefers-reduced-motion:reduce){.interaction-ripple{display:none}.page:not([hidden]){animation:none}.primary:hover,#explore:hover{transform:none}}

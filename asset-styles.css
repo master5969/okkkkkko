@@ -1,0 +1,25 @@
+.hero .landscape{background-size:cover;background-position:center 48%;transition:background-image .6s ease}
+.hero .landscape svg{visibility:hidden}
+.hero .hero-shade{background:linear-gradient(90deg,rgba(17,35,33,.78),rgba(20,40,37,.34) 48%,rgba(17,35,33,.07)),linear-gradient(0deg,rgba(20,35,31,.34),transparent 35%)}
+.hero .asset-note{display:none}
+.scroll-scene{min-height:310px;background-size:cover;background-position:center;border-radius:18px;transition:background-image .5s ease;box-shadow:inset 0 0 0 1px #ffffff40}
+.scroll-scene .scene-label{background:#f5f0e5dc;backdrop-filter:blur(8px)}
+#hotspots button{background:#f7f1e6e8;box-shadow:0 3px 14px #172a2440}
+.asset-collection{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:14px;margin:20px 0}
+.asset-tile{padding:0;overflow:hidden;border:1px solid var(--line);border-radius:14px;text-align:left;background:var(--panel)}
+.asset-tile img{display:block;width:100%;height:145px;object-fit:cover;transition:transform .45s ease}
+.asset-tile:hover img{transform:scale(1.045)}
+.asset-tile span{display:block;padding:10px 12px;font-size:13px}
+.term-preview{display:flex;align-items:center;gap:18px;margin:15px 0;padding:12px;background:#e9e8db;border-radius:14px}
+.term-preview img{width:110px;height:90px;object-fit:cover;border-radius:10px}
+.module-photo{display:block;width:100%;height:clamp(170px,25vw,340px);object-fit:cover;border-radius:15px;margin:16px 0}
+.gallery-caption{color:var(--muted);font-size:13px}
+.solar-wheel{position:relative;width:min(100%,500px);aspect-ratio:1;margin:20px auto;background:radial-gradient(circle,transparent 55%,#bac9b8 56%,#e5ebdd 57%,transparent 58%);border-radius:50%}
+.solar-wheel button{position:absolute;transform:translate(-50%,-50%);padding:5px 7px;font-size:12px;background:var(--panel);border-radius:20px;white-space:nowrap}
+.solar-wheel button.active{background:var(--seal);color:white}
+.wheel-center{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-family:serif;font-size:24px;text-align:center}
+#archive a{color:var(--jade)}
+@media(max-width:500px){.solar-wheel button{font-size:9px;padding:3px 4px}.wheel-center{font-size:16px}}
+.wheel-center{width:72%;height:72%;border-radius:50%;overflow:hidden;display:grid;place-items:center;isolation:isolate}
+.wheel-image{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.6;z-index:-1}
+.wheel-label{padding:5px 12px;border-radius:8px;background:#f3efe5c9;color:var(--ink)}
