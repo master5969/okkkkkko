@@ -1,6 +1,6 @@
 // Serve the site locally and connect to an already running Ollama instance.
 const http=require('node:http'),fs=require('node:fs'),path=require('node:path');
-const root=__dirname,ollama='http://127.0.0.1:11434';
+const root=path.join(__dirname,'public'),ollama='http://127.0.0.1:11434';
 const mime={'.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-8','.js':'text/javascript; charset=utf-8','.svg':'image/svg+xml','.jpg':'image/jpeg','.png':'image/png','.mp3':'audio/mpeg','.json':'application/json'};
 function json(res,status,obj){res.writeHead(status,{'Content-Type':'application/json; charset=utf-8'});res.end(JSON.stringify(obj))}
 http.createServer(async(req,res)=>{
