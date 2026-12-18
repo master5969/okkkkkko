@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>雪山四季 · 二十四节气</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f1eee6;color:#263d40;font-family:serif}header{padding:32px 5%;border-bottom:1px solid #bbb5a8}h1{margin:0;font-weight:500;letter-spacing:.16em}p{line-height:1.7}main{padding:24px 5%}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:20px}article{background:#fffaf0;padding:8px;border:1px solid #d4cbbd}canvas{display:block;width:100%;height:auto;cursor:pointer}button{font:inherit;padding:8px 16px;border:1px solid #9aab9e;background:transparent;color:inherit;cursor:pointer}nav{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:24px}button.selected{background:#315651;color:white}dialog{border:1px solid #aaa;background:#f8f4eb;max-height:95vh;width:min(440px,94vw);padding:16px}dialog canvas{max-height:74vh;width:auto;max-width:100%;margin:auto}.actions{display:flex;justify-content:space-between;margin-top:12px}
+</style>
+<header><h1>雪山四季</h1><p>二十四节气 · 山川风物海报</p></header>
+<main><nav id="filters"></nav><div class="grid" id="grid"></div></main>
+<dialog id="preview"><canvas id="large" width="1080" height="1920"></canvas><div class="actions"><button id="close">关闭</button><button id="save">下载 PNG</button></div></dialog>
+<script>
+const names='立春 雨水 惊蛰 春分 清明 谷雨 立夏 小满 芒种 夏至 小暑 大暑 立秋 处暑 白露 秋分 寒露 霜降 立冬 小雪 大雪 冬至 小寒 大寒'.split(' ');
+const poems=['雪融山醒','细雨润川','春雷初动','昼夜平分','清风拂绿','谷雨生香','绿荫渐浓','溪涨草丰','麦香入谷','日长山明','暑风穿林','烈日照川','金风初起','暑气渐收','露凝草叶','秋色平分','寒露染林','霜落山野','冬意入林','初雪覆岭','千山披白','长夜归藏','寒川映月','岁末凝霜'];
+const seasons=['春','夏','秋','冬'];
+const palettes=[['#75b9d4','#e3eee5','#71998b','#4f805b','#a4bd62','#71b8c6'],['#209cce','#e1f3ed','#487d99','#246845','#79a944','#36a5c4'],['#a8a8bc','#f2dbc0','#817b8c','#997044','#c49b4f','#779eaa'],['#628aa9','#e0ebf2','#718fa6','#526c78','#a8bdc8','#78a4bc']];
+function draw(canvas,i){
+const c=canvas.getContext('2d');const W=1080,H=1920;const p=palettes[Math.floor(i/6)];let seed=135;
+function rand(){seed=(seed*16807)%2147483647;return(seed-1)/2147483646}
+function poly(points,color){c.fillStyle=color;c.beginPath();points.forEach(([x,y],j)=>j?c.lineTo(x,y):c.moveTo(x,y));c.closePath();c.fill()}
+let g=c.createLinearGradient(0,0,0,H);g.addColorStop(0,p[0]);g.addColorStop(.63,p[1]);g.addColorStop(1,p[4]);c.fillStyle=g;c.fillRect(0,0,W,H);
+// Angular snow peaks and layered forest slopes.
+let ridge=[[0,690],[110,495],[220,610],[365,455],[565,185],[710,390],[810,470],[920,360],[1080,560]];
+poly([...ridge,[1080,1190],[0,1190]],p[2]);
+for(let j=1;j<ridge.length-1;j++){let [x,y]=ridge[j];poly([[x,y],[x-90,820],[x+90,730]],'#ffffff38');poly([[x,y],[x+90,730],[x+15,550]],'#233f6455');poly([[x,y],[x-65,y+115],[x-14,y+93],[x+12,y+130],[x+40,y+102]],'#e8eff0')}
+for(let layer=0;layer<3;layer++){let base=850+layer*130;let pts=[[0,base]];for(let x=0;x<=1100;x+=45)pts.push([x,base+Math.sin(x/180+layer)*65+rand()*30]);poly([...pts,[1080,1570],[0,1570]],layer===0?p[3]:layer===1?'#385b49':p[4]);}
+for(let n=0;n<150;n++){let x=rand()*W,y=1000+rand()*310,h=20+rand()*70;poly([[x,y-h],[x-h*.27,y],[x+h*.27,y]],'#25483eaa')}
+let river=[[690,1240],[600,1320],[790,1410],[550,1490],[170,1580],[0,1720],[0,1920],[460,1920],[490,1720],[810,1540],[950,1430],[760,1320]];
+poly(river,p[5]);for(let n=0;n<95;n++){let y=1430+rand()*450,x=rand()*W;c.fillStyle='#ffffff55';c.fillRect(x,y,rand()*24+2,2)}
+for(let n=0;n<18000;n++){c.fillStyle=rand()>.5?'#ffffff0b':'#1029390c';c.fillRect(rand()*W,rand()*H,2,2)}
+if(i>=19||i===1){for(let n=0;n<170;n++){c.fillStyle='#ffffff88';c.beginPath();c.arc(rand()*W,rand()*H,rand()*4,0,Math.PI*2);c.fill()}}
+let shade=c.createLinearGradient(0,1420,0,H);shade.addColorStop(0,'#16363800');shade.addColorStop(1,'#132a32dd');c.fillStyle=shade;c.fillRect(0,1420,W,500);
+c.strokeStyle='#fff9dfaa';c.lineWidth=2;c.strokeRect(34,34,1012,1852);
+c.fillStyle='#fff9e9';c.textAlign='left';c.font='28px serif';c.fillText('雪山四季   /   '+seasons[Math.floor(i/6)]+'季',70,100);
+c.font='bold 116px serif';c.fillText(names[i],70,1650);
+c.font='38px serif';c.fillText(poems[i],76,1735);
+c.fillStyle='#a84639';c.fillRect(875,1555,100,100);c.fillStyle='#fff3dc';c.font='30px serif';c.textAlign='center';c.fillText('节气',925,1618);
+c.textAlign='left';c.font='24px serif';c.fillText('二十四节气    ·    '+String(i+1).padStart(2,'0')+' / 24',76,1820);
+}
+let current=0;const grid=document.querySelector('#grid'),dialog=document.querySelector('#preview');
+function render(s){grid.replaceChildren();names.forEach((name,i)=>{if(s>=0&&Math.floor(i/6)!==s)return;let a=document.createElement('article'),c=document.createElement('canvas');c.width=1080;c.height=1920;draw(c,i);c.setAttribute('aria-label',name);c.onclick=()=>{current=i;draw(document.querySelector('#large'),i);dialog.showModal()};a.append(c);grid.append(a)})}
+['全部','春','夏','秋','冬'].forEach((n,k)=>{let b=document.createElement('button');b.textContent=n;b.onclick=()=>{document.querySelectorAll('nav button').forEach(x=>x.classList.remove('selected'));b.classList.add('selected');render(k-1)};document.querySelector('#filters').append(b);if(!k)b.classList.add('selected')});
+document.querySelector('#close').onclick=()=>dialog.close();
+document.querySelector('#save').onclick=()=>{let a=document.createElement('a');a.download=names[current]+'.png';a.href=document.querySelector('#large').toDataURL('image/png');a.click()};
+render(-1);
+</script>
+</html>
